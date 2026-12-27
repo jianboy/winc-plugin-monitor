@@ -1,0 +1,193 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "license": "MIT",
+  "id": "winc.monitor",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.3.539",
+  "description": "%plugin.description%",
+  "permissions": [
+    { "kind": "process", "command": "python3" },
+    { "kind": "process", "command": "py" }
+  ],
+  "requires": [
+    {
+      "program": "python3",
+      "platforms": ["linux", "macos"],
+      "message": "Python 3 is required to run the system monitor."
+    },
+    {
+      "program": "py",
+      "platforms": ["windows"],
+      "message": "Python 3 (py launcher) is required to run the system monitor."
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "refreshInterval",
+        "title": "%setting.refreshInterval.title%",
+        "description": "%setting.refreshInterval.description%",
+        "type": "choice",
+        "options": ["1", "2", "5"],
+        "default": "2"
+      },
+      {
+        "key": "defaultTab",
+        "title": "%setting.defaultTab.title%",
+        "description": "%setting.defaultTab.description%",
+        "type": "choice",
+        "options": ["overview", "processes", "disks", "network"],
+        "optionLabels": [
+          "%setting.defaultTab.overview%",
+          "%setting.defaultTab.processes%",
+          "%setting.defaultTab.disks%",
+          "%setting.defaultTab.network%"
+        ],
+        "default": "overview"
+      },
+      {
+        "key": "processLimit",
+        "title": "%setting.processLimit.title%",
+        "description": "%setting.processLimit.description%",
+        "type": "choice",
+        "options": ["20", "40", "80"],
+        "default": "40"
+      },
+      {
+        "key": "webPort",
+        "title": "%setting.webPort.title%",
+        "description": "%setting.webPort.description%",
+        "type": "string",
+        "default": "18890",
+        "placeholder": "%setting.webPort.placeholder%",
+        "pattern": "^[1-9][0-9]{1,4}$"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-monitor",
+        "title": "%command.openMonitor%",
+        "shell": false,
+        "command": { "default": "python3", "windows": "py" },
+        "args": [
+          "${plugin:dir}/scripts/tui.py",
+          "--interval",
+          "${setting:refreshInterval}",
+          "--tab",
+          "${setting:defaultTab}",
+          "--limit",
+          "${setting:processLimit}"
+        ],
+        "in": "terminal"
+      },
+      {
+        "id": "open-processes",
+        "title": "%command.openProcesses%",
+        "shell": false,
+        "command": { "default": "python3", "windows": "py" },
+        "args": [
+          "${plugin:dir}/scripts/tui.py",
+          "--interval",
+          "${setting:refreshInterval}",
+          "--tab",
+          "processes",
+          "--limit",
+          "${setting:processLimit}"
+        ],
+        "in": "terminal"
+      },
+      {
+        "id": "open-disks",
+        "title": "%command.openDisks%",
+        "shell": false,
+        "command": { "default": "python3", "windows": "py" },
+        "args": [
+          "${plugin:dir}/scripts/tui.py",
+          "--interval",
+          "${setting:refreshInterval}",
+          "--tab",
+          "disks",
+          "--limit",
+          "${setting:processLimit}"
+        ],
+        "in": "terminal"
+      },
+      {
+        "id": "open-network",
+        "title": "%command.openNetwork%",
+        "shell": false,
+        "command": { "default": "python3", "windows": "py" },
+        "args": [
+          "${plugin:dir}/scripts/tui.py",
+          "--interval",
+          "${setting:refreshInterval}",
+          "--tab",
+          "network",
+          "--limit",
+          "${setting:processLimit}"
+        ],
+        "in": "terminal"
+      },
+      {
+        "id": "open-web",
+        "title": "%command.openWeb%",
+        "shell": false,
+        "command": { "default": "python3", "windows": "py" },
+        "args": [
+          "${plugin:dir}/scripts/web_server.py",
+          "--port",
+          "${setting:webPort}",
+          "--interval",
+          "${setting:refreshInterval}",
+          "--limit",
+          "${setting:processLimit}"
+        ],
+        "in": "terminal"
+      },
+      {
+        "id": "snapshot",
+        "title": "%command.snapshot%",
+        "shell": false,
+        "command": { "default": "python3", "windows": "py" },
+        "args": ["${plugin:dir}/scripts/metrics.py", "--summary"],
+        "in": "background",
+        "output": "clipboard"
+      }
+    ],
+    "keybindings": [
+      { "key": "ctrl+alt+m", "command": "winc.monitor.open-monitor" }
+    ],
+    "dialogs": [
+      {
+        "id": "monitor",
+        "title": "%dialog.monitor.title%",
+        "description": "%dialog.monitor.description%",
+        "fields": ["refreshInterval", "defaultTab", "processLimit", "webPort"],
+        "footer": {
+          "right": [
+            { "title": "%dialog.monitor.openWeb%", "command": "winc.monitor.open-web" },
+            { "title": "%dialog.monitor.openTui%", "command": "winc.monitor.open-monitor" }
+          ]
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "command": "winc.monitor.open-monitor",
+        "where": "statusBar",
+        "title": "%button.openMonitor%",
+        "icon": "icons/monitor.svg"
+      }
+    ],
+    "menus": [
+      {
+        "command": "winc.monitor.open-monitor",
+        "where": ["folder", "editor"],
+        "title": "%menu.openMonitor%"
+      }
+    ]
+  }
+}
