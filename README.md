@@ -1,8 +1,10 @@
-# System Monitor
+# System Monitor (jianboy.onitor)
 
 English · [简体中文](README.zh-CN.md)
 
 Real-time system monitoring for CPU, memory, disk, processes, and network I/O in Winc, featuring a zero-dependency interactive terminal dashboard (TUI), a dark-mode Web UI, and a quick clipboard snapshot command.
+
+![](docs/shortcut.png)
 
 ## Features
 
