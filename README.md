@@ -1,4 +1,4 @@
-# System Monitor (jianboy.onitor)
+# System Monitor For Winc
 
 English · [简体中文](README.zh-CN.md)
 

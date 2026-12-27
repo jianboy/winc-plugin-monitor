@@ -1,4 +1,4 @@
-# 系统监控 (jianboy.onitor)
+# Winc 系统监控
 
 [English](README.md) · 简体中文
 
