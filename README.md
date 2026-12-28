@@ -2,17 +2,22 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Real-time system monitoring for CPU, memory, disk, processes, and network I/O in Winc, featuring a zero-dependency interactive terminal dashboard (TUI), a dark-mode Web UI, and a quick clipboard snapshot command.
+Real-time system monitoring for CPU, memory, disk, processes, and network I/O on Linux (including SSH remote servers) in Winc, featuring a zero-dependency interactive terminal dashboard (TUI).
+
+Light theme:
 
 ![](docs/shortcut.png)
+
+Dark theme:
+
+![](docs/short-night.png)
 
 ## Features
 
 - **Overview**: Total CPU usage, per-core bars, 1/5/15-min load average, memory & available RAM, root disk usage & mount points, live network Rx/Tx rates with sparklines, and uptime.
-- **Processes**: Sort by CPU, memory, or PID, filter in Web UI, and terminate selected processes with confirmation.
+- **Processes**: Sort by CPU, memory, or PID, and terminate selected processes with confirmation.
 - **Disks**: Partition usage bars and live read/write I/O throughput.
 - **Network**: Per-interface live download/upload speeds and cumulative traffic totals.
-- **Quick Snapshot**: Copy a concise one-line system summary to the clipboard.
 
 ## Commands & Keybindings
 
@@ -22,10 +27,16 @@ Real-time system monitoring for CPU, memory, disk, processes, and network I/O in
 | `Monitor: View Processes` | - | Open directly in the Processes tab. |
 | `Monitor: View Disks & I/O` | - | Open directly in the Disks tab. |
 | `Monitor: View Network Traffic` | - | Open directly in the Network tab. |
-| `Monitor: Start Web Dashboard` | - | Start the local Web dashboard server (default `http://127.0.0.1:18890`). |
-| `Monitor: Copy System Snapshot` | - | Copy a single-line resource summary to the clipboard. |
+
+### Terminal Panel Shortcuts
+
+- `1` / `2` / `3` / `4` or `Tab`: Switch between Overview / Processes / Disks / Network tabs
+- `i`: Cycle refresh interval (`1s` / `2s` / `5s`)
+- `Space`: Pause / resume sampling
+- `c` / `m` / `p`: Sort processes by CPU / Memory / PID
+- `↑` / `↓` or `j` / `k`: Move process selection; `x` to terminate selected process (press `y` to confirm)
+- `q`: Quit monitor
 
 ## Requirements
 
-- **Linux / macOS**: `python3` (zero third-party dependencies required; optional `psutil` enhances macOS/Windows metrics).
-- **Windows**: Python 3 (`py` launcher).
+- **Linux** (local or SSH remote hosts): `python3` (zero third-party dependencies required).

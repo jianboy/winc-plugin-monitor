@@ -22,6 +22,15 @@ Real-time system monitoring for CPU, memory, disk, processes, and network I/O on
 | `Monitor: View Disks & I/O` | - | Open directly in the Disks tab. |
 | `Monitor: View Network Traffic` | - | Open directly in the Network tab. |
 
+### Terminal Panel Shortcuts
+
+- `1` / `2` / `3` / `4` or `Tab`: Switch between Overview / Processes / Disks / Network tabs
+- `i`: Cycle refresh interval (`1s` / `2s` / `5s`)
+- `Space`: Pause / resume sampling
+- `c` / `m` / `p`: Sort processes by CPU / Memory / PID
+- `↑` / `↓` or `j` / `k`: Move process selection; `x` to terminate selected process (press `y` to confirm)
+- `q`: Quit monitor
+
 ## Requirements
 
 - **Linux** (local or SSH remote hosts): `python3` (zero third-party dependencies required).
