@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Real-time system monitoring for CPU, memory, disk, processes, and network I/O on Linux (including SSH remote servers) in Winc, featuring a zero-dependency interactive terminal dashboard (TUI) and a quick clipboard snapshot command.
+Real-time system monitoring for CPU, memory, disk, processes, and network I/O on Linux (including SSH remote servers) in Winc, featuring a zero-dependency interactive terminal dashboard (TUI).
 
 ![](docs/shortcut.png)
 
@@ -12,7 +12,6 @@ Real-time system monitoring for CPU, memory, disk, processes, and network I/O on
 - **Processes**: Sort by CPU, memory, or PID, and terminate selected processes with confirmation.
 - **Disks**: Partition usage bars and live read/write I/O throughput.
 - **Network**: Per-interface live download/upload speeds and cumulative traffic totals.
-- **Quick Snapshot**: Copy a concise one-line system summary to the clipboard.
 
 ## Commands & Keybindings
 
@@ -22,7 +21,6 @@ Real-time system monitoring for CPU, memory, disk, processes, and network I/O on
 | `Monitor: View Processes` | - | Open directly in the Processes tab. |
 | `Monitor: View Disks & I/O` | - | Open directly in the Disks tab. |
 | `Monitor: View Network Traffic` | - | Open directly in the Network tab. |
-| `Monitor: Copy System Snapshot` | - | Copy a single-line resource summary to the clipboard. |
 
 ## Requirements
 

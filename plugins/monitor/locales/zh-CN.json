@@ -1,6 +1,6 @@
 {
   "plugin.name": "系统监控",
-  "plugin.description": "实时监控 CPU、内存、磁盘、进程与网络 I/O，提供零依赖终端交互面板与快捷状态快照。",
+  "plugin.description": "实时监控 Linux 系统 CPU、内存、磁盘、进程与网络 I/O，提供零依赖终端交互面板。",
   "setting.refreshInterval.title": "刷新间隔（秒）",
   "setting.refreshInterval.description": "实时监控面板的数据采样与界面刷新周期。",
   "setting.defaultTab.title": "默认视图",
@@ -15,7 +15,6 @@
   "command.openProcesses": "监控：查看进程占用",
   "command.openDisks": "监控：查看磁盘与 I/O",
   "command.openNetwork": "监控：查看网络流量",
-  "command.snapshot": "监控：复制系统资源快照",
   "button.openMonitor": "系统监控",
   "dialog.monitor.title": "系统监控设置",
   "dialog.monitor.description": "调整刷新频率、默认视图或立即启动监控面板。",

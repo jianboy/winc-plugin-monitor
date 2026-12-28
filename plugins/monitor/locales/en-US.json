@@ -1,6 +1,6 @@
 {
   "plugin.name": "System Monitor",
-  "plugin.description": "Real-time monitoring for CPU, memory, disk, processes, and network I/O with a zero-dependency interactive terminal dashboard and quick snapshots.",
+  "plugin.description": "Real-time Linux monitoring for CPU, memory, disk, processes, and network I/O with a zero-dependency interactive terminal dashboard.",
   "setting.refreshInterval.title": "Refresh Interval (seconds)",
   "setting.refreshInterval.description": "Sampling and refresh interval for the real-time monitor.",
   "setting.defaultTab.title": "Default View",
@@ -15,7 +15,6 @@
   "command.openProcesses": "Monitor: View Processes",
   "command.openDisks": "Monitor: View Disks & I/O",
   "command.openNetwork": "Monitor: View Network Traffic",
-  "command.snapshot": "Monitor: Copy System Snapshot",
   "button.openMonitor": "System Monitor",
   "dialog.monitor.title": "System Monitor",
   "dialog.monitor.description": "Configure sampling interval, default view, or launch the monitor.",

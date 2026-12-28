@@ -105,19 +105,6 @@
           "${setting:processLimit}"
         ],
         "in": "terminal"
-      },
-      {
-        "id": "snapshot",
-        "title": "%command.snapshot%",
-        "shell": false,
-        "command": "python3",
-        "args": [
-          "-I",
-          "-c",
-          "import os,shutil,socket,time\ndef fb(n,ps=False):\n u=['B','KiB','MiB','GiB','TiB'];v=max(0.0,float(n));i=0\n while v>=1024 and i<4:v/=1024;i+=1\n s='/s' if ps else ''\n return f'{int(v)} {u[i]}{s}' if i==0 else f'{v:.1f} {u[i]}{s}'\ndef cpu_t():\n for ln in open('/proc/stat'):\n  if ln.startswith('cpu '):v=[int(x) for x in ln.split()[1:11]];return v[3]+(v[4] if len(v)>4 else 0),sum(v)\n return 0,0\ndef net_t():\n rx=tx=0\n for ln in open('/proc/net/dev').readlines()[2:]:\n  if ':' in ln:\n   k,r=ln.split(':',1)\n   if k.strip()!='lo':c=r.split();rx+=int(c[0]);tx+=int(c[8])\n return rx,tx\ni1,t1=cpu_t();r1,x1=net_t();time.sleep(0.35);i2,t2=cpu_t();r2,x2=net_t()\ncpu=(1-(i2-i1)/max(1,t2-t1))*100;rx=(r2-r1)/0.35;tx=(x2-x1)/0.35\nmi={ln.split(':')[0]:int(ln.split(':')[1].strip().split()[0])*1024 for ln in open('/proc/meminfo') if ':' in ln}\nmt=mi.get('MemTotal',0);ma=mi.get('MemAvailable',mi.get('MemFree',0));mu=max(0,mt-ma);mp=mu/mt*100 if mt else 0\nd=shutil.disk_usage('/');du=d.total-d.free;dp=du/d.total*100 if d.total else 0\nl1=os.getloadavg()[0] if hasattr(os,'getloadavg') else 0\nprint(f'[{socket.gethostname()}] CPU {cpu:.1f}% (Load {l1:.2f}) | RAM {mp:.1f}% ({fb(mu)}/{fb(mt)}) | Disk {dp:.0f}% ({fb(du)}/{fb(d.total)}) | Net ↓{fb(rx,True)} ↑{fb(tx,True)}')"
-        ],
-        "in": "background",
-        "output": "clipboard"
       }
     ],
     "keybindings": [
